@@ -1,0 +1,27 @@
+{
+  "name": "gaya/seo_extended",
+  "description": "Outil éditoriaux pour le SEO",
+  "type": "typo3-cms-extension",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": "^8.3",
+    "ext-mbstring": "*",
+    "typo3/cms-backend": "^13.4",
+    "typo3/cms-seo": "^13.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "GAYA\\Seo\\": "Classes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "GAYA\\Seo\\Tests\\": "Tests/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "gaya_seo"
+    }
+  }
+}

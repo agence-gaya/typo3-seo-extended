@@ -1,0 +1,249 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <h1>
+        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:module.title" />
+    </h1>
+    <p>
+        <f:translate
+            key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:module.guideline"
+            arguments="{0: seoTitleMinimum, 1: seoTitleMaximum, 2: descriptionMinimum, 3: descriptionMaximum}"
+        />
+    </p>
+
+    <f:if condition="!{accessAllowed}">
+        <p class="alert alert-warning" role="alert">
+            <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:message.accessDenied" />
+        </p>
+    </f:if>
+    <f:if condition="{accessAllowed}">
+        <f:if condition="{siteSelected}">
+        <f:if condition="{pages}">
+            <f:then>
+                <f:variable name="selectLabel">
+                    <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:action.select" />
+                </f:variable>
+                <form method="post" action="{bulkEditUrl}" data-seo-bulk-edit data-seo-state-key="{paginationStateKey}">
+                    <f:render section="toolbar" />
+                    <input type="hidden" name="returnUrl" value="{returnUrl}" />
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th scope="col">
+                                <span class="visually-hidden">
+                                    <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:column.select" />
+                                </span>
+                                <div class="btn-group dropdown">
+                                    <button type="button" class="dropdown-toggle dropdown-toggle-link t3js-multi-record-selection-check-actions-toggle" data-bs-toggle="dropdown" data-bs-boundary="window" aria-expanded="false" aria-label="{f:translate(key: 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.openSelectionOptions')}">
+                                        <core:icon identifier="actions-selection" size="small" />
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <button type="button" class="dropdown-item" data-seo-select-all disabled title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:selection.selectAll')}">
+                                                <span class="dropdown-item-columns">
+                                                    <span class="dropdown-item-column dropdown-item-column-icon" aria-hidden="true">
+                                                        <core:icon identifier="actions-selection-elements-all" size="small" />
+                                                    </span>
+                                                    <span class="dropdown-item-column dropdown-item-column-title">
+                                                        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:selection.selectAll" />
+                                                    </span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" class="dropdown-item" data-seo-deselect-all disabled title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:selection.deselectAll')}">
+                                                <span class="dropdown-item-columns">
+                                                    <span class="dropdown-item-column dropdown-item-column-icon" aria-hidden="true">
+                                                        <core:icon identifier="actions-selection-elements-none" size="small" />
+                                                    </span>
+                                                    <span class="dropdown-item-column dropdown-item-column-title">
+                                                        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:selection.deselectAll" />
+                                                    </span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" class="dropdown-item" data-seo-invert-selection disabled title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:selection.invert')}">
+                                                <span class="dropdown-item-columns">
+                                                    <span class="dropdown-item-column dropdown-item-column-icon" aria-hidden="true">
+                                                        <core:icon identifier="actions-selection-elements-invert" size="small" />
+                                                    </span>
+                                                    <span class="dropdown-item-column dropdown-item-column-title">
+                                                        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:selection.invert" />
+                                                    </span>
+                                                </span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </th>
+                            <th scope="col">
+                                <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:column.page" />
+                            </th>
+                            <f:if condition="{showLanguageColumn}">
+                                <th scope="col">
+                                    <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:column.language" />
+                                </th>
+                            </f:if>
+                            <th scope="col">
+                                <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:column.title" />
+                            </th>
+                            <th scope="col">
+                                <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:column.description" />
+                            </th>
+                            <th scope="col">
+                                <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:column.status" />
+                            </th>
+                            <th scope="col">
+                                <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:column.actions" />
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <f:for each="{pages}" as="page">
+                            <tr data-seo-status="{page.status}">
+                                <td>
+                                    <input type="checkbox" name="edit[pages][{page.uid}]" value="edit" aria-label="{selectLabel} {page.title}" data-seo-page-selection />
+                                </td>
+                                <td>
+                                    <a href="{page.editUrl}" title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:action.edit')}" aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:action.edit')} {page.title}">
+                                        <span class="text-break" title="id={page.uid}">{page.title}</span>
+                                    </a>
+                                </td>
+                                <f:if condition="{showLanguageColumn}">
+                                    <td>
+                                        <span class="{f:if(condition: page.isTranslation, then: 'ps-2')}">
+                                            <core:icon identifier="{page.languageFlagIdentifier}" size="small" title="{page.languageTitle}" /> {page.languageTitle}
+                                        </span>
+                                    </td>
+                                </f:if>
+                                <td class="text-break">
+                                    <f:if condition="{page.seoTitleIsSet}">
+                                        {page.seoTitle}
+                                    </f:if>
+                                    <f:if condition="{page.seoTitleStatusClass} != 'badge-success' || {page.descriptionStatusClass} != 'badge-success'">
+                                        <span class="badge {page.seoTitleStatusClass}" role="status">{page.seoTitleStatusLabel}</span>
+                                    </f:if>
+                                </td>
+                                <td class="text-break">
+                                    <f:if condition="{page.descriptionIsSet}">
+                                        {page.description}
+                                    </f:if>
+                                    <f:if condition="{page.seoTitleStatusClass} != 'badge-success' || {page.descriptionStatusClass} != 'badge-success'">
+                                        <span class="badge {page.descriptionStatusClass}" role="status">{page.descriptionStatusLabel}</span>
+                                    </f:if>
+                                </td>
+                                <td><span class="badge {page.statusClass}" role="status">{page.statusLabel}</span></td>
+                                <td>
+                                    <a class="btn btn-default btn-sm" href="{page.editUrl}" title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:action.edit')}" aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:action.edit')} {page.title}">
+                                        <core:icon identifier="actions-page-open" size="small" />
+                                    </a>
+                                </td>
+                            </tr>
+                        </f:for>
+                        </tbody>
+                    </table>
+                    <f:render section="toolbar" />
+                    <p class="alert alert-info" role="status" data-seo-no-filter-results hidden>
+                        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:message.noFilterResults" />
+                    </p>
+                </form>
+            </f:then>
+            <f:else>
+                <p class="alert alert-info" role="status">
+                    <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:message.noPages" />
+                </p>
+            </f:else>
+        </f:if>
+        </f:if>
+        <f:if condition="!{siteSelected}">
+            <p class="alert alert-info" role="status">
+                <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:message.selectSite" />
+            </p>
+        </f:if>
+    </f:if>
+</f:section>
+
+<f:section name="toolbar">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3" data-seo-toolbar hidden>
+        <nav aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.navigation')}">
+            <ul class="pagination mb-0">
+                <li class="page-item">
+                    <span class="page-link" aria-live="polite">
+                        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.records" />
+                        <span data-seo-record-start>0</span> - <span data-seo-record-end>0</span>
+                        <span class="visually-hidden">
+                            , <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.page" />
+                            <span data-seo-current-page>0</span>
+                            <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.of" />
+                            <span data-seo-total-pages>0</span>
+                        </span>
+                    </span>
+                </li>
+                <li class="page-item">
+                    <button class="page-link" type="button" data-seo-first-page aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.first')}" title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.first')}" disabled>
+                        <core:icon identifier="actions-view-paging-first" size="small" />
+                    </button>
+                </li>
+                <li class="page-item">
+                    <button class="page-link" type="button" data-seo-previous-page aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.previous')}" title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.previous')}" disabled>
+                        <core:icon identifier="actions-view-paging-previous" size="small" />
+                    </button>
+                </li>
+                <li class="page-item">
+                    <span class="page-link d-flex align-items-center gap-1">
+                        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.page" />
+                        <input type="number" autocomplete="off" data-currentpage="1" min="1" max="1" step="1" value="1" size="3" class="t3js-recordlist-paging form-control form-control-sm paginator-input" data-seo-page-input aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.page')}" />
+                        <span aria-hidden="true"><f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.of" /> <span data-seo-total-pages>0</span></span>
+                    </span>
+                </li>
+                <li class="page-item">
+                    <button class="page-link" type="button" data-seo-next-page aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.next')}" title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.next')}" disabled>
+                        <core:icon identifier="actions-view-paging-next" size="small" />
+                    </button>
+                </li>
+                <li class="page-item">
+                    <button class="page-link" type="button" data-seo-last-page aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.last')}" title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.last')}" disabled>
+                        <core:icon identifier="actions-view-paging-last" size="small" />
+                    </button>
+                </li>
+                <li class="page-item">
+                    <button class="page-link" type="button" data-seo-refresh-page aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.refresh')}" title="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.refresh')}">
+                        <core:icon identifier="actions-refresh" size="small" />
+                    </button>
+                </li>
+                <li class="page-item">
+                    <label class="page-link d-flex align-items-center gap-1 mb-0">
+                        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.rowsPerPage" />
+                        <select class="form-select form-select-sm w-auto" data-seo-page-size aria-label="{f:translate(key: 'LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.rowsPerPage')}">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </label>
+                </li>
+            </ul>
+        </nav>
+        <label class="form-check form-check-inline mb-0">
+            <input class="form-check-input" type="checkbox" data-seo-status-filter />
+            <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:filter.errorOnly" />
+        </label>
+        <button class="btn btn-default" type="submit" data-seo-edit-selected hidden>
+        <span class="t3js-icon icon icon-size-small icon-state-default icon-actions-document-open" data-identifier="actions-document-open" aria-hidden="true">
+            <span class="icon-markup">
+                <svg class="icon-color"><use xlink:href="/_assets/1ee1d3e909b58d32e30dcea666dd3224/Icons/T3Icons/sprites/actions.svg#actions-document-edit"></use></svg>
+            </span>
+        </span>
+        <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:action.editSelected" />
+        </button>
+        <span class="small text-muted" aria-live="polite">
+            <f:translate key="LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:pagination.selectedPages" />
+            <span data-seo-selected-count>0</span>
+        </span>
+    </div>
+</f:section>
+
+</html>

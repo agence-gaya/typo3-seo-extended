@@ -1,0 +1,14 @@
+# cat=SEO/100/10; type=int+; label=LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:configuration.seoTitleMinLength
+seoTitleMinLength = 30
+
+# cat=SEO/100/20; type=int+; label=LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:configuration.seoTitleMaxLength
+seoTitleMaxLength = 60
+
+# cat=SEO/100/30; type=int+; label=LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:configuration.descriptionMinLength
+descriptionMinLength = 120
+
+# cat=SEO/100/40; type=int+; label=LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:configuration.descriptionMaxLength
+descriptionMaxLength = 160
+
+# cat=SEO/100/50; type=string; label=LLL:EXT:gaya_seo/Resources/Private/Language/locallang_module.xlf:configuration.additionalSeoDoktypes
+additionalSeoDoktypes =

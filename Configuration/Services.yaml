@@ -1,0 +1,13 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  GAYA\Seo\:
+    resource: '../Classes/*'
+
+  GAYA\Seo\Controller\SeoModuleController:
+    public: true
+
+  GAYA\Seo\Form\SeoLengthIndicator:
+    public: true

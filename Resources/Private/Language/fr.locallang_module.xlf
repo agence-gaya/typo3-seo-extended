@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2">
+  <file source-language="en" target-language="fr" datatype="plaintext" original="messages" product-name="gaya_seo">
+    <body>
+      <trans-unit id="module.title">
+        <source>SEO</source>
+        <target>SEO</target>
+      </trans-unit>
+      <trans-unit id="module.shortDescription">
+        <source>SEO quality overview</source>
+        <target>État du référencement</target>
+      </trans-unit>
+      <trans-unit id="module.description">
+        <source>Review and update page SEO titles and descriptions.</source>
+        <target>Consultez et modifiez les titres et descriptions SEO des pages.</target>
+      </trans-unit>
+      <trans-unit id="module.guideline">
+        <source>Recommended ranges: SEO title %1$d–%2$d; meta description %3$d–%4$d characters. These are editorial guidelines, not ranking guarantees.</source>
+        <target>Longueurs recommandées : titre SEO de %1$d à %2$d caractères ; méta-description de %3$d à %4$d caractères. Ces repères éditoriaux ne garantissent pas le classement.</target>
+      </trans-unit>
+      <trans-unit id="configuration.seoTitleMinLength">
+        <source>Minimum SEO title length in characters</source>
+        <target>Longueur minimale du titre SEO en caractères</target>
+      </trans-unit>
+      <trans-unit id="configuration.seoTitleMaxLength">
+        <source>Maximum SEO title length in characters</source>
+        <target>Longueur maximale du titre SEO en caractères</target>
+      </trans-unit>
+      <trans-unit id="configuration.descriptionMinLength">
+        <source>Minimum meta description length in characters</source>
+        <target>Longueur minimale de la méta-description en caractères</target>
+      </trans-unit>
+      <trans-unit id="configuration.descriptionMaxLength">
+        <source>Maximum meta description length in characters</source>
+        <target>Longueur maximale de la méta-description en caractères</target>
+      </trans-unit>
+      <trans-unit id="configuration.additionalSeoDoktypes">
+        <source>Additional page doktypes shown in the SEO module (comma-separated IDs)</source>
+        <target>Doktypes de page supplémentaires affichés dans le module SEO (identifiants séparés par des virgules)</target>
+      </trans-unit>
+      <trans-unit id="column.select">
+        <source>Select</source>
+        <target>Sélection</target>
+      </trans-unit>
+      <trans-unit id="column.page">
+        <source>Page</source>
+        <target>Page</target>
+      </trans-unit>
+      <trans-unit id="column.language">
+        <source>Language</source>
+        <target>Langue</target>
+      </trans-unit>
+      <trans-unit id="column.title">
+        <source>SEO title</source>
+        <target>Titre SEO</target>
+      </trans-unit>
+      <trans-unit id="column.description">
+        <source>Meta description</source>
+        <target>Méta-description</target>
+      </trans-unit>
+      <trans-unit id="column.status">
+        <source>Status</source>
+        <target>État</target>
+      </trans-unit>
+      <trans-unit id="column.actions">
+        <source>Actions</source>
+        <target>Actions</target>
+      </trans-unit>
+      <trans-unit id="filter.errorOnly">
+        <source>SEO data requiring correction only.</source>
+        <target>Données SEO à corriger uniquement.</target>
+      </trans-unit>
+      <trans-unit id="pagination.rowsPerPage">
+        <source>Rows per page</source>
+        <target>Lignes par page</target>
+      </trans-unit>
+      <trans-unit id="pagination.navigation">
+        <source>Pagination</source>
+        <target>Pagination</target>
+      </trans-unit>
+      <trans-unit id="pagination.records">
+        <source>Records</source>
+        <target>Enregistrements</target>
+      </trans-unit>
+      <trans-unit id="pagination.first">
+        <source>First</source>
+        <target>Premier</target>
+      </trans-unit>
+      <trans-unit id="pagination.previous">
+        <source>Previous</source>
+        <target>Précédent</target>
+      </trans-unit>
+      <trans-unit id="pagination.next">
+        <source>Next</source>
+        <target>Suivant</target>
+      </trans-unit>
+      <trans-unit id="pagination.last">
+        <source>Last</source>
+        <target>Dernier</target>
+      </trans-unit>
+      <trans-unit id="pagination.refresh">
+        <source>Refresh</source>
+        <target>Rafraîchir</target>
+      </trans-unit>
+      <trans-unit id="pagination.page">
+        <source>Page</source>
+        <target>Page</target>
+      </trans-unit>
+      <trans-unit id="pagination.of">
+        <source>of</source>
+        <target>sur</target>
+      </trans-unit>
+      <trans-unit id="pagination.selectedPages">
+        <source>Selected pages:</source>
+        <target>Pages sélectionnées :</target>
+      </trans-unit>
+      <trans-unit id="status.optimal">
+        <source>OK</source>
+        <target>OK</target>
+      </trans-unit>
+      <trans-unit id="status.error">
+        <source>To review</source>
+        <target>À corriger</target>
+      </trans-unit>
+      <trans-unit id="action.select">
+        <source>Select page</source>
+        <target>Sélectionner la page</target>
+      </trans-unit>
+      <trans-unit id="selection.selectAll">
+        <source>Select all matching pages</source>
+        <target>Sélectionner toutes les pages correspondantes</target>
+      </trans-unit>
+      <trans-unit id="selection.deselectAll">
+        <source>Deselect all matching pages</source>
+        <target>Désélectionner toutes les pages correspondantes</target>
+      </trans-unit>
+      <trans-unit id="selection.invert">
+        <source>Invert selection for matching pages</source>
+        <target>Inverser la sélection des pages correspondantes</target>
+      </trans-unit>
+      <trans-unit id="action.edit">
+        <source>Edit SEO</source>
+        <target>Modifier le SEO</target>
+      </trans-unit>
+      <trans-unit id="action.editSelected">
+        <source>Edit selected pages</source>
+        <target>Modifier les pages sélectionnées</target>
+      </trans-unit>
+      <trans-unit id="message.noPages">
+        <source>No accessible pages were found.</source>
+        <target>Aucune page accessible n’a été trouvée.</target>
+      </trans-unit>
+      <trans-unit id="message.selectSite">
+        <source>Select a page in the page tree to display the SEO data for its site.</source>
+        <target>Sélectionnez une page dans l’arborescence pour afficher les données SEO de son site.</target>
+      </trans-unit>
+      <trans-unit id="message.noFilterResults">
+        <source>No pages match this filter.</source>
+        <target>Aucune page ne correspond à ce filtre.</target>
+      </trans-unit>
+      <trans-unit id="message.accessDenied">
+        <source>Access to pages and both SEO fields is required to use this module.</source>
+        <target>L’accès aux pages et aux deux champs SEO est nécessaire pour utiliser ce module.</target>
+      </trans-unit>
+      <trans-unit id="fieldStatus.missing">
+        <source>Not set</source>
+        <target>Non renseigné</target>
+      </trans-unit>
+      <trans-unit id="fieldStatus.tooShort">
+        <source>Too short</source>
+        <target>Trop court</target>
+      </trans-unit>
+      <trans-unit id="fieldStatus.optimal">
+        <source>Recommended length</source>
+        <target>Longueur recommandée</target>
+      </trans-unit>
+      <trans-unit id="fieldStatus.tooLong">
+        <source>Too long</source>
+        <target>Trop long</target>
+      </trans-unit>
+      <trans-unit id="fieldStatus.characters">
+        <source>characters</source>
+        <target>caractères</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
